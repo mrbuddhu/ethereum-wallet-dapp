@@ -114,6 +114,7 @@ module.exports.setAvatar = async (req, res, next) => {
       },
       { new: true }
     );
+
     return res.json({
       isSet: userData.isAvatarImageSet,
       image: userData.avatarImage,
@@ -126,8 +127,10 @@ module.exports.setAvatar = async (req, res, next) => {
 
 module.exports.logOut = (req, res, next) => {
   try {
-    if (!req.params.id) return res.json({ msg: "User id is required " });
+    if (!req.params.id) 
+      return res.json({ msg: "User id is required " });
     onlineUsers.delete(req.params.id);
+
     return res.status(200).send();
   } 
   catch (ex) {
@@ -142,6 +145,7 @@ module.exports.generateToken = (id) => {
   const options = {
     expiresIn: "1d",
   };
+  
   return jwt.sign({ id }, process.env.JWT_SECRET, options);
 };
 

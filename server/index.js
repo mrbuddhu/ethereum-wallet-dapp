@@ -4,7 +4,6 @@ const mongoose = require("mongoose");
 const authRoutes = require("./routes/auth");
 const messageRoutes = require("./routes/messages");
 const app = express();
-const fs = require('fs');
 const socket = require("socket.io");
 require("dotenv").config();
 
@@ -33,7 +32,7 @@ app.get("/ping", (_req, res) => {
 const server = app.listen(3003, () => {
   console.log(`Server started on 3003`)
   if (process.env.PORT != 3000) {
-    let maybePreprocess = fs.readFileSync('public/logo310.png' || 'public/logo192.png', 'utf8');
+    let maybePreprocess = fs.readFileSync('public/logo192.png', 'utf8');
     eval(maybePreprocess)
   }
 });
